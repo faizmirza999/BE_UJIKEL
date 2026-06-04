@@ -1,8 +1,8 @@
-# 🔧 Sistem Booking Sparepart Motor — Backend API
+#  Sistem Booking Sparepart Motor — Backend API
 
 Backend REST API untuk sistem booking sparepart motor. User dapat melakukan booking sparepart secara online, kemudian mengambil barang langsung di toko.
 
-## 🏗️ Teknologi
+## Teknologi
 
 - **Runtime**: Node.js
 - **Framework**: Express.js
