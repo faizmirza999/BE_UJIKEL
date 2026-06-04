@@ -1,6 +1,7 @@
 const { Sparepart, Op } = require('../models');
 const { Sequelize } = require('../models');
 
+
 /**
  * GET /api/spareparts
  * Ambil semua sparepart (bisa filter, search, pagination)
@@ -83,7 +84,31 @@ const getSparepartById = async (req, res) => {
  */
 const createSparepart = async (req, res) => {
   try {
-    const { kode, nama, deskripsi, kategori, merkMotor, harga, stok, satuan, gambar } = req.body;
+    console.log('Content-Type:', req.headers['content-type']);
+    console.log('isMultipart:', req.is('multipart/form-data'));
+    console.log('BODY:', req.body);
+    console.log('FILE:', req.file);
+    console.log('FILES:', req.files);
+
+    const body = req.body || {};
+    const getValue = (...keys) => keys.reduce((value, key) => value ?? body[key], undefined);
+
+    const kode = getValue('kode', 'Kode');
+    const nama = getValue('nama', 'Nama');
+    const deskripsi = getValue('deskripsi', 'Deskripsi');
+    const kategori = getValue('kategori', 'Kategori');
+    const merkMotor = getValue('merkMotor', 'MerkMotor', 'merkmotor', 'merk_motor');
+    const harga = getValue('harga', 'Harga');
+    const stok = getValue('stok', 'Stok');
+    const satuan = getValue('satuan', 'Satuan');
+    const gambar = req.file ? req.file.filename : getValue('gambar', 'Gambar');
+
+    if (harga === undefined || harga === null || harga === '') {
+      return res.status(400).json({
+        success: false,
+        message: 'Field harga wajib diisi',
+      });
+    }
 
     const sparepart = await Sparepart.create({
       kode,

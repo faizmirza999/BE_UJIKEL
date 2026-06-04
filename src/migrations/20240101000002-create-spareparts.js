@@ -28,6 +28,7 @@ module.exports = {
           'bodi',
           'suspensi',
           'rem',
+          'velg',
           'transmisi',
           'lainnya'
         ),
