@@ -20,19 +20,10 @@ module.exports = {
       deskripsi: {
         type: Sequelize.TEXT,
         allowNull: true,
-      },
+      }, 
       kategori: {
-        type: Sequelize.ENUM(
-          'mesin',
-          'kelistrikan',
-          'bodi',
-          'suspensi',
-          'rem',
-          'velg',
-          'transmisi',
-          'lainnya'
-        ),
-        defaultValue: 'lainnya',
+        type: Sequelize.STRING(100),
+        defaultValue: 'honda',
         allowNull: false,
       },
       merkMotor: {

@@ -107,7 +107,7 @@ const updateProfile = async (req, res) => {
     if (nama) user.nama = nama;
     if (noTelp) user.noTelp = noTelp;
     if (alamat) user.alamat = alamat;
-    if (password) user.password = password; // hook will hash it
+    if (password) user.password = password;
 
     await user.save();
 

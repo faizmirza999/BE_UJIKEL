@@ -33,8 +33,9 @@ const createBooking = async (req, res) => {
   try {
     const { tanggalAmbil, catatan, items } = req.body;
 
+    // Validasi input dasar 
     if (!items || !Array.isArray(items) || items.length === 0) {
-      await t.rollback();
+      await t.rollback(); 
       return res.status(400).json({ success: false, message: 'Items booking tidak boleh kosong.' });
     }
 

@@ -25,16 +25,8 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: true,
       },
       kategori: {
-        type: DataTypes.ENUM(
-          'mesin',
-          'kelistrikan',
-          'bodi',
-          'suspensi',
-          'rem',
-          'transmisi',
-          'lainnya'
-        ),
-        defaultValue: 'lainnya',
+        type: DataTypes.STRING(100),
+        defaultValue: 'honda',
         allowNull: false,
       },
       merkMotor: {
